@@ -1,0 +1,7 @@
+{
+    "require": {
+        "ralouphie/getallheaders": "^3.0",
+        "google/cloud-translate": "^1.20",
+        "google/grpc-gcp": "^0.4.0"
+    }
+}

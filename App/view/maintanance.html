@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>We'll Be Back Soon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f4f4f4;
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .maintenance-container {
+      max-width: 600px;
+    }
+
+    h1 {
+      font-size: 3em;
+      color: #e74c3c;
+      margin-bottom: 0.5em;
+    }
+
+    p {
+      font-size: 1.2em;
+      margin-bottom: 1em;
+    }
+
+    .spinner {
+      border: 6px solid #f3f3f3;
+      border-top: 6px solid #e74c3c;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 20px auto;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 0.9em;
+      color: #999;
+    }
+
+    a {
+      color: #3498db;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="maintenance-container">
+    <div class="spinner"></div>
+    <h1>We'll Be Back Soon</h1>
+    <p>We are preparing for launch. Our developers are hard at work getting everything ready for you!</p>
+    <p>If you'd like to register in the meantime, feel free to email us at <a href="mailto:admin@scholrs.com">admin@scholrs.com</a>.</p>
+    <p>We appreciate your patience and can't wait to show you what's coming!</p>
+    <footer class="main-footer">
+        <div class="pull-right hidden-xs">
+          <b>Version</b> 1.0.0
+      </div>
+        <strong>Copyright &copy; 2025 |  <a href="#">Scholr Knowledge Systems (Pty) Ltd</a>.</strong> All rights reserved.
+     </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<?php
+include_once('controller/config.php');
+if(isset($_POST["do"])&&($_POST["do"]=="add_sub_category")){
+
+	$name=$_POST["category_id"]; 
+	$sub_category_name=$_POST["sub_category_name"];
+	$index_number=$_POST["index_number"];
+	
+	$sql1="SELECT * FROM subject_sub_categories WHERE sub_category_name='$sub_category_name'";	
+	$result1=mysqli_query($conn,$sql1);
+	$row1=mysqli_fetch_assoc($result1);
+	
+	$sub_category_name1=$row1['sub_category_name'];
+	$msg=0;//for alerts
+	$grade_id="";
+
+	if($sub_category_name == $sub_category_name1){
+		$msg+=1;
+		//MSK-000143-1 The Classroom name is duplicated.;
+	}else{
+		//MSK-000143-2
+		$sql="INSERT INTO subject_sub_categories (category_id,sub_category_name,index_number,created_at) 
+      		  VALUES ( '".$name."','".$sub_category_name."','".$index_number."','".$timestamp."')";
+	  
+	 	if(mysqli_query($conn,$sql)){
+			
+	  		$msg+=2;  
+			//MSK-000143-3 The record has been successfully inserted into the database.
+			$sql2="SELECT * FROM subject_sub_categories WHERE sub_category_name='$sub_category_name'";
+			$result2=mysqli_query($conn,$sql2);
+			$row2=mysqli_fetch_assoc($result2);
+			$grade_id=$row2['id'];
+			
+	  	}else{
+		  $msg+=3;  
+		  //MSK-000143-4 Connection problem. 
+	  	}
+	
+	}
+	
+header("Location: view/categories.php?do=alert_from_insert&msg=$msg&category=$grade_id");//MSK-000143-5
+
+}
+?>
+
